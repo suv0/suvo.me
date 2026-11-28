@@ -226,8 +226,8 @@ export const foundedCore = [
     "role": "Founder",
     "tagline": "Background agent jobs that wake only when there's work.",
     "status": "Public · MIT · Windows, macOS, Linux",
-    "description": "Cheap checks run on timers, and a headless coding agent starts only when one finds work. The first built-in job reviews the pull requests you're asked to review: cheap models gather the facts, a strong model drafts the review, and a second model tries to prove it wrong.",
-    "impact": "The review rules live in code, not in the prompt: a moved head, a comment outside the diff or an unapproved verdict is refused or held for you. New installs only draft. Routes work across Claude Code, Codex, Command Code and OpenRouter, skipping a tool that is out of limit.",
+    "description": "Cheap checks run on timers, and a headless coding agent starts only when one finds work. The first built-in job reviews the pull requests you're asked to review: cheap models gather the facts, a trusted model drafts the review, and a second one tries to prove it wrong.",
+    "impact": "Heals itself: a guard restarts it after a crash and loads new code on its own, and failed runs back off. The posting rules live in code, not in the prompt: a moved head, a comment outside the diff, a long paragraph or an untagged name is refused. Verdicts come only from Codex or Claude; legwork runs on the cheapest tool that answers.",
     "links": {
       "github": "https://github.com/suv0/deputy"
     }
