@@ -147,6 +147,17 @@ export const foundedEnrichment: Record<string, FoundedEnrichment> = {
     },
     linkLabel: "View on GitHub →",
   },
+  pitwall: {
+    badge: "Founded",
+    demo: {
+      // Animated WebP recorded from the real panel in demo mode (made-up data); next/image passes animated files through.
+      src: "/founded/pitwall-demo.webp",
+      width: 960,
+      height: 600,
+      alt: "Pitwall in demo mode: needs-you cards, pressing Build again now, the builder at work, lowering a weekly cap on Accounts, and older Activity loading",
+    },
+    linkLabel: "View on GitHub →",
+  },
 };
 
 export const portfolioUi = {

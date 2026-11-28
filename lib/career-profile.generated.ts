@@ -231,6 +231,18 @@ export const foundedCore = [
     "links": {
       "github": "https://github.com/suv0/deputy"
     }
+  },
+  {
+    "id": "pitwall",
+    "name": "Pitwall",
+    "role": "Founder",
+    "tagline": "The pit wall for my AI coding agents.",
+    "status": "Public · MIT · Windows",
+    "description": "The tray app and dashboard I use to run my AI coding agents at work: a PR review watcher, an issue builder and a supervisor that heals both. It shows what needs me, what's running and how close each Claude, Codex and OpenRouter account is to its limit, with two weeks of history.",
+    "impact": "Every card says who is on it: fixing itself, waiting on someone, or needing me, with a safe button for the next step. Pause, resume or stop each part from my desk or my phone over Tailscale. The panel decides nothing: it runs only whitelisted commands against one brain, and a demo mode runs the whole thing on made-up data.",
+    "links": {
+      "github": "https://github.com/suv0/pitwall"
+    }
   }
 ] as const;
 
