@@ -43,6 +43,13 @@ export const skillBentoConfig: SkillBentoConfig[] = [
     gridClass: "col-span-12 sm:col-span-6",
     order: "04",
   },
+  {
+    groupTitle: "Payments & AI tooling",
+    displayTitle: "Payments & AI Tooling",
+    icon: "smart_toy",
+    gridClass: "col-span-12",
+    order: "05",
+  },
 ];
 
 export function getSkillGroupForBento(groups: SkillGroup[], groupTitle: string): SkillGroup | undefined {

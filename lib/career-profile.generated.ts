@@ -9,13 +9,13 @@ export const FREELANCER_PROFILE_URL = "https://www.freelancer.com/u/N0B0DY";
 export const profileCore = {
   "name": "Abdul Hamid Shuvo",
   "title": "Lead Full Stack Software Engineer",
-  "roleStack": "TypeScript · Next.js · React · NestJS · Systems at scale",
+  "roleStack": "TypeScript · Next.js · NestJS · Payments · AI agent tooling",
   "location": "Dhaka, Bangladesh. Open to remote roles.",
   "email": "me@suvo.me",
   "website": "https://suvo.me",
   "linkedin": "https://www.linkedin.com/in/shuv0",
   "github": "https://github.com/suv0",
-  "heroSummary": "I am Lead Full Stack Software Engineer at AllChrono, where I help build the platform behind a global luxury-watch trading marketplace. I still own products end to end, and I lead engineering hiring across senior, lead, and other levels, including product and design interviews.",
+  "heroSummary": "I am Lead Full Stack Software Engineer at AllChrono, a luxury-watch marketplace for cross-border trades, where I own Payments, Billing and the marketplace frontend and lead engineering hiring. I also build open-source tools that run AI coding agents under rules written in code, so their work is checked before anyone sees it.",
   "about": "I started freelancing in 2009 and later co founded Dwetech. From 2009 to 2016, we delivered more than 60 projects for clients in the USA, UK, Canada, and Australia. In January 2017, I joined Chaldal (YC S15, about 2,200 staff) when the company had only a minimal desktop site and no production mobile web or native shopper apps. I built the mobile web from zero, rebuilt the desktop experience, and shipped Android and iOS shopper apps as primary engineer."
 } as const;
 
@@ -32,15 +32,14 @@ export const experiencesCore = [
     "id": "allchrono",
     "role": "Lead Full Stack Software Engineer",
     "company": "AllChrono",
-    "period": "Present",
+    "period": "Jul 2026 to Present",
     "location": "Dhaka, Bangladesh (remote)",
     "url": "https://allchrono.com",
     "current": true,
     "highlights": [
-      "Leading full-stack engineering at AllChrono, a global luxury-watch trading platform anchored in Saudi Arabia that provides trusted infrastructure for cross-border transactions.",
+      "Own Payments and Billing at AllChrono, a luxury-watch marketplace anchored in Saudi Arabia for cross-border trades. Built Tap card checkout end to end, dealer payout bank accounts with operator checks and two-approval changes, refunds, and the fee, commission and tax engine (NestJS, PostgreSQL, Prisma).",
       "Lead engineering hiring at AllChrono. I run interviews and assessments across engineering levels, including senior and lead, owning the loop and the hiring bar even when other interviewers join. I have also interviewed product and design candidates.",
-      "Own product architecture across the Next.js marketplace, seller, operator, and landing surfaces together with the NestJS platform API, including identity, authentication, and seller-facing workflows.",
-      "Shape technical direction on TypeScript services backed by PostgreSQL and Prisma, with Dockerized delivery across the application and API layers."
+      "Own the marketplace buyer and dealer frontend in Next.js: checkout, dealer onboarding, payouts and listing a watch, built to the drawn designs at desktop, tablet and phone sizes."
     ]
   },
   {
@@ -51,10 +50,10 @@ export const experiencesCore = [
     "location": "Dhaka, Bangladesh",
     "current": false,
     "highlights": [
-      "Joined Chaldal in January 2017 when the platform had a limited desktop experience and no production mobile web or native shopper apps. Built mobile web from zero, modernized desktop, and shipped Android and iOS shopper apps as a primary engineer.",
-      "Built Chalao ride sharing under Chaldal licensing. Shipped the app and led BRTA and government side work, including meetings, documentation, and enlistment.",
-      "Own Chalao Driver for logistics operations. Built and maintain the React Native app used by last mile drivers in production conditions.",
-      "Build and maintain GogoBangla, a merchant fulfillment app for ecommerce and f commerce workflows across picking, warehousing, and shipping.",
+      "Joined Chaldal in January 2017 when the platform had a limited desktop experience and no production mobile web or native shopper apps. Built mobile web from zero, modernized desktop, and shipped Android and iOS shopper apps as primary engineer (1M+ Android downloads at 4.4 stars, 4.8 stars on iOS).",
+      "Built Chalao ride-sharing under Chaldal licensing. Shipped the app and led BRTA and government-side work, including meetings, documentation, and enlistment.",
+      "Owned Chalao Driver for logistics operations. Built and maintained the React Native app used by last-mile drivers in production conditions.",
+      "Built and maintained GogoBangla, a merchant fulfillment app for ecommerce and f-commerce workflows across picking, warehousing, and shipping.",
       "Shipped Protocol for over 1,000 internal users, maintained multiple operations apps, and shaped early frontend architecture on Subject and EggShell."
     ]
   },
@@ -66,9 +65,9 @@ export const experiencesCore = [
     "location": "Bangladesh (remote client delivery)",
     "current": false,
     "highlights": [
-      "Co founded a software company and delivered 60+ projects for clients across the USA, UK, Canada, and Australia.",
+      "Co-founded a software company and delivered 60+ projects for clients across the USA, UK, Canada, and Australia.",
       "Built product and client systems across PHP, JavaScript, CMS ecosystems, integrations, and automation-heavy workflows.",
-      "Built in house SaaS products, including a CRM and mobile credit recharge tools, alongside client delivery. Maintained a 5.0 rating across 63 completed projects on Freelancer.com, including multi year engagements with repeat enterprise clients."
+      "Built in-house SaaS products, including a CRM and mobile credit recharge tools, alongside client delivery. Maintained a 5.0 rating across 63 completed projects on Freelancer.com, including multi-year engagements with repeat enterprise clients."
     ]
   }
 ] as const;
@@ -121,6 +120,18 @@ export const skillGroupsCore = [
       "Mentorship",
       "Technical interviews",
       "Hiring"
+    ]
+  },
+  {
+    "title": "Payments & AI tooling",
+    "items": [
+      "Card checkout",
+      "Payouts",
+      "Fees and tax",
+      "Agent orchestration",
+      "Claude Code",
+      "Codex",
+      "Multi-model review"
     ]
   }
 ] as const;
