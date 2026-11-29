@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import {
   FoundedDefaultDiagram,
@@ -7,6 +8,7 @@ import {
 } from "@/components/journal/journal-founded-diagrams";
 import { JournalReveal } from "@/components/journal/journal-reveal";
 import { JournalSectionEyebrow, JournalSymbol } from "@/components/journal/journal-symbol";
+import { foundedKindLabel, foundedOneLine, foundedTags } from "@/lib/founded-preview";
 import { getProjectLinkIcon } from "@/lib/journal-icons";
 import { journalLinkIconMotion, journalLinkMotion, journalTitleMotion } from "@/lib/journal-motion";
 import type { FoundedItem } from "@/lib/portfolio-data";
@@ -46,16 +48,30 @@ function foundedLiveMeta(item: FoundedItem): string | undefined {
   const pushed = item.pushedAt
     ? new Date(item.pushedAt).toLocaleDateString("en", { month: "short", year: "numeric", timeZone: "UTC" })
     : undefined;
-  const parts = [
-    item.language,
-    item.stars != null ? `${item.stars} stars` : undefined,
-    item.license,
-    pushed ? `Updated ${pushed}` : undefined,
-  ].filter(Boolean);
+  // Language and license already show as tags.
+  const parts = [item.stars != null ? `${item.stars} stars` : undefined, pushed ? `Updated ${pushed}` : undefined].filter(Boolean);
   return parts.length > 0 ? parts.join(" · ") : undefined;
 }
 
-function FoundedCard({ item, index, total }: { item: FoundedItem; index: number; total: number }) {
+function FoundedTags({ item, className = "" }: { item: FoundedItem; className?: string }) {
+  const tags = foundedTags(item);
+  if (tags.length === 0) return null;
+
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label={`${item.name} tech`}>
+      {tags.map((tag) => (
+        <li
+          key={tag}
+          className="rounded-full border border-border-muted px-2.5 py-1 font-mono-label text-[0.66rem] uppercase tracking-[0.12em] text-text-dim"
+        >
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function FoundedCard({ item, index, total }: { item: FoundedItem; index: number; total: number }) {
   const indexLabel = String(index + 1).padStart(2, "0");
   const liveMeta = foundedLiveMeta(item);
 
@@ -74,18 +90,14 @@ function FoundedCard({ item, index, total }: { item: FoundedItem; index: number;
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 font-mono-label text-mono-label text-text-dim">
               <JournalSymbol name="tag" className="text-chaldal-green/70" />
-              {indexLabel} / {(item.role || item.badge).toUpperCase()}
+              {indexLabel} / {foundedKindLabel(item.kind).toUpperCase()}
             </span>
-            {item.status ? (
-              <span className="font-mono-label text-[0.68rem] uppercase tracking-[0.12em] text-text-dim">
-                {item.status}
-              </span>
-            ) : null}
           </div>
           <h4 className={`${journalTitleMotion} font-headline-md text-headline-md mb-2 text-white`}>{item.name}</h4>
           {item.tagline ? <p className="font-body-md text-body-md mb-3 text-chaldal-green/90">{item.tagline}</p> : null}
           <p className="font-body-md text-body-md mb-3 text-text-dim">{item.description}</p>
-          <p className="font-body-md text-body-md mb-3 text-text-dim">{item.impact}</p>
+          <p className="font-body-md text-body-md mb-4 text-text-dim">{item.impact}</p>
+          <FoundedTags item={item} className="mb-4" />
           {liveMeta ? (
             <p className="font-mono-label text-[0.68rem] mb-5 uppercase tracking-[0.12em] text-text-dim">{liveMeta}</p>
           ) : (
@@ -113,7 +125,8 @@ function FoundedCard({ item, index, total }: { item: FoundedItem; index: number;
   );
 }
 
-export function JournalFounded({ items }: { items: FoundedItem[] }) {
+/** Short home section: the strongest few, each linking to its full card on /projects. */
+export function JournalFoundedPreview({ items, total }: { items: FoundedItem[]; total: number }) {
   if (items.length === 0) return null;
 
   return (
@@ -127,19 +140,41 @@ export function JournalFounded({ items }: { items: FoundedItem[] }) {
           <JournalSectionEyebrow icon="auto_awesome" className="mb-stack-sm">
             Founded
           </JournalSectionEyebrow>
-          <h3 className="font-headline-lg text-headline-lg text-white">Products I started</h3>
+          <h3 className="font-headline-lg text-headline-lg text-white">Products and tools I built</h3>
         </div>
-        <p className="font-body-md text-body-md inline-flex max-w-md items-start gap-2 text-text-dim">
-          <JournalSymbol name="south" className="mt-0.5 shrink-0 text-chaldal-green/80" />
-          <span>Independent tools I founded and still use.</span>
-        </p>
+        <p className="font-body-md text-body-md max-w-md text-text-dim">Open source, started by me, and still in use.</p>
       </div>
 
-      <div className="grid gap-4">
+      <ul className="grid gap-4 md:grid-cols-3">
         {items.map((item, index) => (
-          <FoundedCard key={item.id} item={item} index={index} total={items.length} />
+          <li key={item.id}>
+            <Link
+              href={`/projects#${item.id}`}
+              className="group flex h-full flex-col border border-border-muted bg-surface-charcoal p-5 transition-colors duration-200 hover:border-chaldal-green/60 md:p-6"
+            >
+              <span className="mb-3 inline-flex items-center gap-2 font-mono-label text-mono-label text-text-dim">
+                <JournalSymbol name="tag" className="text-chaldal-green/70" />
+                {String(index + 1).padStart(2, "0")} / {foundedKindLabel(item.kind).toUpperCase()}
+              </span>
+              <h4 className={`${journalTitleMotion} font-headline-md text-headline-md mb-2 text-white`}>{item.name}</h4>
+              <p className="font-body-md text-body-md mb-5 text-text-dim">{foundedOneLine(item)}</p>
+              <FoundedTags item={item} className="mt-auto" />
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
+
+      <p className="mt-8">
+        <Link
+          href="/projects"
+          className={`${journalLinkMotion} inline-flex items-center gap-2 font-mono-label text-mono-label text-white`}
+        >
+          SEE ALL {total} PROJECTS
+          <span className={`material-symbols-outlined text-sm ${journalLinkIconMotion}`} aria-hidden>
+            arrow_forward
+          </span>
+        </Link>
+      </p>
     </JournalReveal>
   );
 }
