@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { JournalExperience } from "@/components/journal/journal-experience";
 import { JournalFooter } from "@/components/journal/journal-cta-footer";
-import { JournalFounded } from "@/components/journal/journal-founded";
+import { JournalFoundedPreview } from "@/components/journal/journal-founded";
 import { JournalHero } from "@/components/journal/journal-hero";
 import { JournalLab } from "@/components/journal/journal-lab";
 import { JournalNav } from "@/components/journal/journal-nav";
 import { JournalPhilosophy } from "@/components/journal/journal-philosophy";
 import { JournalProjects } from "@/components/journal/journal-projects";
 import { JournalSkills } from "@/components/journal/journal-skills";
+import { pickFoundedPreview } from "@/lib/founded-preview";
 import { getFoundedProductsForSite } from "@/lib/github-founded";
 import {
   experiences,
@@ -48,7 +49,7 @@ export default async function Home() {
         <JournalPhilosophy />
         <JournalProjects projects={featuredProjects} />
         <JournalExperience items={experiences} />
-        <JournalFounded items={founded} />
+        <JournalFoundedPreview items={pickFoundedPreview(founded)} total={founded.length} />
         <JournalSkills groups={skillGroups} />
         <JournalLab groups={skillGroups} />
       </main>

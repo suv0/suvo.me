@@ -95,8 +95,15 @@ export type FoundedDemo = {
   alt: string;
 };
 
+/**
+ * product: a general tool anyone can install for their own use.
+ * tool: built to run my own (and my team's) daily work; public, but shaped around that workflow.
+ */
+export type FoundedKind = "product" | "tool";
+
 export type FoundedEnrichment = {
   badge: string;
+  kind: FoundedKind;
   /** Shown instead of the diagram when present. */
   demo?: FoundedDemo;
   diagram?: FoundedDiagramId;
@@ -107,6 +114,7 @@ export type FoundedEnrichment = {
 export const foundedEnrichment: Record<string, FoundedEnrichment> = {
   precious: {
     badge: "Founded",
+    kind: "product",
     demo: {
       src: "/founded/precious-demo.svg",
       width: 760,
@@ -118,6 +126,7 @@ export const foundedEnrichment: Record<string, FoundedEnrichment> = {
   },
   prsm: {
     badge: "Founded",
+    kind: "product",
     demo: {
       src: "/founded/prsm-demo.svg",
       width: 760,
@@ -129,6 +138,7 @@ export const foundedEnrichment: Record<string, FoundedEnrichment> = {
   },
   utter: {
     badge: "Founded",
+    kind: "product",
     demo: {
       src: "/founded/utter-demo.svg",
       width: 760,
@@ -139,6 +149,7 @@ export const foundedEnrichment: Record<string, FoundedEnrichment> = {
   },
   deputy: {
     badge: "Founded",
+    kind: "tool",
     demo: {
       src: "/founded/deputy-demo.svg",
       width: 760,
@@ -149,6 +160,7 @@ export const foundedEnrichment: Record<string, FoundedEnrichment> = {
   },
   pitwall: {
     badge: "Founded",
+    kind: "tool",
     demo: {
       // Animated WebP recorded from the real panel in demo mode (made-up data); next/image passes animated files through.
       src: "/founded/pitwall-demo.webp",
@@ -164,3 +176,22 @@ export const portfolioUi = {
   cvPdfPath: "/cv.pdf",
   profileImage: "/hero-portrait-editorial.png",
 } as const;
+
+/** Founded products shown in the short home preview, in order. The rest live on /projects. */
+export const foundedHomePreviewIds = ["pitwall", "precious", "prsm"] as const;
+
+/** How each kind is labelled on cards and as a section on /projects. Tools lead: they run real work every day. */
+export const foundedKindSections: { kind: FoundedKind; label: string; heading: string; blurb: string }[] = [
+  {
+    kind: "tool",
+    label: "Workflow tool",
+    heading: "Tools I run my work on",
+    blurb: "Built for my own daily engineering work and in use every day. Public, so others can run them too.",
+  },
+  {
+    kind: "product",
+    label: "Product",
+    heading: "Products for anyone",
+    blurb: "General tools anyone can install: open source, MIT, and running on your own machine or server.",
+  },
+];

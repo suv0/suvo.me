@@ -92,7 +92,7 @@ export function getHomeJsonLd(year?: number, founded: typeof foundedProducts = f
     "@id": item.github ?? `${SITE_ORIGIN}/#${item.id}`,
     name: item.name,
     description: item.description,
-    url: `${SITE_ORIGIN}/#${item.id}`,
+    url: `${SITE_ORIGIN}/projects#${item.id}`,
     codeRepository: item.github,
     programmingLanguage: item.language ?? "TypeScript",
     ...(item.license === "MIT" ? { license: "https://opensource.org/licenses/MIT" } : {}),
