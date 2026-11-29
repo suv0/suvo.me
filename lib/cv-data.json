@@ -66,6 +66,26 @@
       ]
     }
   ],
+  "openSource": [
+    {
+      "id": "prsm",
+      "name": "PRism",
+      "line": "Local multi-agent pull request review. Nothing posts without me.",
+      "url": "https://github.com/suv0/prsm"
+    },
+    {
+      "id": "deputy",
+      "name": "deputy",
+      "line": "Background jobs that wake a coding agent only when there is work, with posting rules enforced in code.",
+      "url": "https://github.com/suv0/deputy"
+    },
+    {
+      "id": "pitwall",
+      "name": "Pitwall",
+      "line": "Tray app and dashboard that supervises my AI coding agents, from desk or phone.",
+      "url": "https://github.com/suv0/pitwall"
+    }
+  ],
   "projects": [
     {
       "name": "Chaldal Shopper App",
