@@ -115,3 +115,20 @@
 @media (max-width: 720px) {
   .workflow, .builder { grid-template-columns: minmax(0, 1fr); }
 }
+
+.setupGrid, .detailGrid { display: grid; gap: .8rem; margin-top: 1.25rem; }
+.setupGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.detailGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.setupCard, .detail { border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
+.setupCard { padding: clamp(1rem, 2vw, 1.4rem); }
+.setupCard .index { color: var(--amber); text-transform: uppercase; }
+.setupCard h3 { font-weight: 650; font-size: 1.1rem; line-height: 1.28; margin: .6rem 0; }
+.setupCard p:not(.index), .detail p { color: var(--muted); line-height: 1.62; }
+.detail summary { cursor: pointer; min-height: 46px; padding: .8rem 1rem; font-weight: 630; }
+.detail summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.detail p { padding: 0 1rem 1rem; }
+.docsLink { margin-top: 1rem; font-size: .92rem; color: var(--signal); }
+.docsLink a:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .setupGrid, .detailGrid { grid-template-columns: minmax(0, 1fr); }
+}

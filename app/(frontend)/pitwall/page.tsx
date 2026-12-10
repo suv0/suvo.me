@@ -65,8 +65,8 @@ export default function PitwallPage() {
             <div><span className={styles.brand}>Pitwall</span><span className={styles.byline}>by Shuvo</span></div>
           </div>
           <p className={styles.eyebrow}><span className={styles.signal} aria-hidden="true" /> Open source / MIT</p>
-          <h1 id="pitwall-heading">Know when your agents need you.</h1>
-          <p className={styles.lede}>Retry a failed build, move a PR to the front of your review queue, and see which agent account is close to its limit. One control panel for the coding work you run in the background.</p>
+          <h1 id="pitwall-heading">Keep coding while reviews and builds run.</h1>
+          <p className={styles.lede}>Pitwall is the local control panel for your coding agents. Let the workflows you turn on handle routine jobs. See what’s running, and step in when something needs you.</p>
           <div className={styles.actions}>
             <a href="#try-pitwall" className={styles.primary}>Try the local demo ↓</a>
             <a href={pitwall.demoVideo} className={styles.secondary}>Watch the walkthrough ↗</a>
@@ -78,6 +78,28 @@ export default function PitwallPage() {
           <Image src={poster} width={1080} height={720} alt={posterAlt} sizes="(max-width: 950px) 100vw, 920px" className={styles.poster} />
           <figcaption>Captured from the v2.6.1 demo running locally. The jobs and accounts shown are sample data.</figcaption>
         </figure>
+
+        <section className={styles.section} aria-labelledby="pitwall-setup">
+          <p className={styles.eyebrow}>What you get</p>
+          <h2 id="pitwall-setup">Start with the app. Turn on the work you want.</h2>
+          <div className={styles.setupGrid}>
+            <article className={styles.setupCard}>
+              <p className={styles.index}>On install</p>
+              <h3>The tray app and dashboard</h3>
+              <p>Install the desktop app and run the local panel with Node.js 20.11 or newer. It won’t sign you in to GitHub or start working on your repos. The separate demo uses sample data.</p>
+            </article>
+            <article className={styles.setupCard}>
+              <p className={styles.index}>Turn on the builder</p>
+              <h3>From an eligible issue to a PR</h3>
+              <p>Connect your repo, GitHub CLI and Claude Code. Choose the assignee and label, see what would run in a dry run, then turn on scheduled checks. The builder skips blocked issues and issues that already have an open PR.</p>
+            </article>
+            <article className={styles.setupCard}>
+              <p className={styles.index}>Add the reviewer</p>
+              <h3>Review eligible PRs automatically</h3>
+              <p>Configure and schedule the reviewer separately. It watches your chosen repos for open, non-draft PRs by trusted authors, not just PRs assigned to you. Reviews stay local unless you turn on GitHub posting.</p>
+            </article>
+          </div>
+        </section>
 
         <section className={styles.section} aria-labelledby="pitwall-features">
           <p className={styles.eyebrow}>Three jobs Pitwall helps with</p>
@@ -115,12 +137,6 @@ export default function PitwallPage() {
           <Image src="/pitwall/workflow-builder.webp" width={1008} height={672} sizes="(max-width: 720px) 100vw, 54vw" loading="lazy" alt="Pitwall Builder showing Issue sync, the active job, and the Build queue" className={styles.workflowImage} />
         </section>
 
-        <aside className={styles.versions} aria-labelledby="pitwall-versions">
-          <p className={styles.eyebrow}>Release vs. source</p>
-          <h2 id="pitwall-versions">A look at what’s next.</h2>
-          <p>The examples above were captured from the <a href="https://github.com/suv0/pitwall/releases/tag/v2.6.1">v2.6.1 download’s demo</a>. The newer <a href="https://github.com/suv0/pitwall/blob/9c54aac025583eb7fbcf53f9d9ae055219f4fd31/CHANGELOG.md">v2.12.0 source</a> also shows estimated usage by job when the adapter supplies it, and lets you drag queued work into order. Those aren’t v2.6.1 installer features.</p>
-        </aside>
-
         <section id="try-pitwall" className={styles.try} aria-labelledby="pitwall-try-title">
           <p className={styles.eyebrow}>Try it yourself</p>
           <h2 id="pitwall-try-title">Try it without connecting a real repo.</h2>
@@ -133,6 +149,36 @@ export default function PitwallPage() {
           </div>
           <p className={styles.finePrint}>Desktop downloads are available for Windows, macOS and Linux. Check the release’s installation notes; current Windows and macOS installers are unsigned. The starter workflow for a real repo also needs Git, GitHub CLI and Claude Code. <a href={pitwall.setup}>See real-repo setup.</a></p>
         </section>
+
+        <section className={styles.section} aria-labelledby="pitwall-details">
+          <p className={styles.eyebrow}>A closer look</p>
+          <h2 id="pitwall-details">The details that make it useful every day.</h2>
+          <div className={styles.detailGrid}>
+            <details className={styles.detail}>
+              <summary>Find the next action</summary>
+              <p>See what needs you, what’s retrying, and what’s waiting on someone. Open job logs and filter activity by the workflow that ran it. The dashboard says when it last refreshed if the server stops answering.</p>
+            </details>
+            <details className={styles.detail}>
+              <summary>Stay in control of jobs</summary>
+              <p>Pause or resume work from the panel, stop a review with confirmation, and prioritize an eligible PR. With supported adapters, hand a problem to a configured agent or copy the context yourself.</p>
+            </details>
+            <details className={styles.detail}>
+              <summary>Use it at your desk or on your phone</summary>
+              <p>Get a tray status light and optional desktop alerts on Windows, macOS or Linux. Choose Dark, Light or Match system. With optional Tailscale setup, open the dashboard from your phone and add it to your home screen.</p>
+            </details>
+            <details className={styles.detail}>
+              <summary>Keep your own accounts and rules</summary>
+              <p>See supported account limits, set caps and choose which accounts to use. Pitwall is free and open source; your model accounts may have their own costs. Use the starter workflows or connect your own adapter.</p>
+            </details>
+          </div>
+          <p className={styles.docsLink}><a href={pitwall.repo + "#what-it-does"}>See the full feature and setup guide ↗</a></p>
+        </section>
+
+        <aside className={styles.versions} aria-labelledby="pitwall-versions">
+          <p className={styles.eyebrow}>Release vs. source</p>
+          <h2 id="pitwall-versions">A look at what’s next.</h2>
+          <p>The examples above were captured from the <a href="https://github.com/suv0/pitwall/releases/tag/v2.6.1">v2.6.1 download’s demo</a>. The newer <a href="https://github.com/suv0/pitwall/blob/9c54aac025583eb7fbcf53f9d9ae055219f4fd31/CHANGELOG.md">v2.12.0 source</a> also shows estimated usage by job when the adapter supplies it, and lets you drag queued work into order. Those aren’t v2.6.1 installer features.</p>
+        </aside>
 
         <footer className={styles.footer}>
           <div><strong>Pitwall</strong><p>Built and maintained by <Link href="/">Abdul Hamid Shuvo</Link>.</p></div>
