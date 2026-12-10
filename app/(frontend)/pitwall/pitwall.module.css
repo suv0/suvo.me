@@ -1,0 +1,95 @@
+.page {
+  --canvas: #0d1419;
+  --panel: #152129;
+  --line: #30434c;
+  --muted: #a9bdc5;
+  --paper: #edf7f8;
+  --signal: #83e7c6;
+  --amber: #e9b876;
+  min-height: 100vh;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 83% 3%, #1b353b 0, transparent 35rem), var(--canvas);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+.shell {
+  width: min(100%, 1008px);
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  margin-inline: auto;
+}
+.nav, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+.nav { border-bottom: 1px solid var(--line); }
+.quietLink { color: var(--muted); font-size: .92rem; }
+.quietLink:hover, .footer a:hover { color: var(--paper); }
+.quietLink:focus-visible, .actions a:focus-visible, .footer a:focus-visible, .finePrint a:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+.hero { padding-block: clamp(2.4rem, 6vw, 5.6rem) 2rem; }
+.identity { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; }
+.brand { display: block; font-weight: 710; font-size: 1.55rem; letter-spacing: -.045em; line-height: 1; }
+.byline { display: block; margin-top: .3rem; color: var(--muted); font-size: .78rem; }
+.eyebrow, .frameBar, .index {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: .76rem;
+  letter-spacing: .09em;
+}
+.eyebrow { color: var(--signal); text-transform: uppercase; }
+.signal { display: inline-block; width: .53rem; height: .53rem; border-radius: 50%; margin-right: .38rem; background: var(--signal); }
+.hero h1 {
+  margin: .55rem 0 1rem;
+  max-width: 15ch;
+  color: var(--paper);
+  font-size: clamp(2.65rem, 7vw, 5.5rem);
+  line-height: .99;
+  letter-spacing: -.067em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+.lede { max-width: 53ch; font-size: clamp(1.02rem, 2vw, 1.28rem); line-height: 1.6; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .62rem 1rem;
+  border-radius: .45rem;
+  font-size: .92rem;
+  font-weight: 620;
+  text-align: center;
+}
+.primary { background: var(--signal); color: #102b24; }
+.primary:hover { background: #acf5da; }
+.secondary { border: 1px solid #486471; color: var(--paper); }
+.secondary:hover { background: #20313b; }
+.figure { overflow: hidden; border: 1px solid var(--line); border-radius: .95rem; background: var(--panel); }
+.frameBar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; color: var(--muted); }
+.frameBar span:last-child { color: var(--amber); }
+.poster { display: block; height: auto; width: 100%; border-block: 1px solid var(--line); }
+.figure figcaption { color: var(--muted); font-size: .86rem; line-height: 1.5; padding: .8rem 1rem; }
+.section { padding-block: clamp(2.3rem, 5vw, 4.1rem); }
+.section h2, .try h2 { color: var(--paper); font-weight: 650; font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.045em; line-height: 1.12; margin: .55rem 0 .85rem; text-wrap: balance; }
+.featureGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1.4rem; }
+.feature, .try { background: var(--panel); border: 1px solid var(--line); border-radius: .7rem; padding: clamp(1rem, 3vw, 1.65rem); }
+.feature .index { color: var(--amber); margin-bottom: .6rem; }
+.feature h3 { font-size: 1.08rem; line-height: 1.3; font-weight: 650; margin-bottom: .55rem; }
+.feature p, .try p:not(.eyebrow), .footer p { color: var(--muted); line-height: 1.65; }
+.try { scroll-margin-top: 1rem; }
+.command { margin-block: .8rem; max-width: 100%; overflow: auto; padding: .8rem .9rem; background: var(--canvas); border: 1px solid var(--line); border-radius: .45rem; color: var(--signal); font-size: .89rem; }
+.try code { overflow-wrap: anywhere; }
+.command code { overflow-wrap: normal; white-space: pre; }
+.try .finePrint { font-size: .88rem; margin-top: 1rem; }
+.finePrint a, .footer p a { color: var(--paper); text-decoration: underline; text-underline-offset: .2em; }
+.footer { margin-top: 2rem; border-top: 1px solid var(--line); padding-bottom: max(1.4rem, env(safe-area-inset-bottom)); }
+.footer p { font-size: .9rem; }
+@media (max-width: 640px) {
+  .featureGrid { grid-template-columns: minmax(0, 1fr); }
+  .actions a { flex: 1 0 auto; }
+  .footer { align-items: flex-start; flex-direction: column; }
+}
