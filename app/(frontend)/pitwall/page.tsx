@@ -4,6 +4,7 @@ import Link from "next/link";
 import { isNonProductionDeploy } from "@/lib/deploy-env";
 import { pitwall } from "@/lib/pitwall";
 import styles from "./pitwall.module.css";
+import { ReviewQueueDemo } from "./review-queue-demo";
 
 const title = "Pitwall by Shuvo | Control panel for coding agents";
 const description = "See what’s running, what’s blocked, and where to step in. Pitwall is an open-source control panel for background PR reviews and builds.";
@@ -68,7 +69,7 @@ export default function PitwallPage() {
           <h1 id="pitwall-heading">Keep coding while reviews and builds run.</h1>
           <p className={styles.lede}>Pitwall is the local control panel for your coding agents. Let the workflows you turn on handle routine jobs. See what’s running, and step in when something needs you.</p>
           <div className={styles.actions}>
-            <a href="#try-pitwall" className={styles.primary}>Try the local demo ↓</a>
+            <a href="#pitwall-demo" className={styles.primary}>Try in your browser ↓</a>
             <a href={pitwall.demoVideo} className={styles.secondary}>Watch the walkthrough ↗</a>
           </div>
         </header>
@@ -78,6 +79,8 @@ export default function PitwallPage() {
           <Image src={poster} width={1080} height={720} alt={posterAlt} sizes="(max-width: 950px) 100vw, 920px" className={styles.poster} />
           <figcaption>Captured from the v2.6.1 demo running locally. The jobs and accounts shown are sample data.</figcaption>
         </figure>
+
+        <ReviewQueueDemo />
 
         <section className={styles.section} aria-labelledby="pitwall-setup">
           <p className={styles.eyebrow}>What you get</p>
@@ -138,8 +141,8 @@ export default function PitwallPage() {
         </section>
 
         <section id="try-pitwall" className={styles.try} aria-labelledby="pitwall-try-title">
-          <p className={styles.eyebrow}>Try it yourself</p>
-          <h2 id="pitwall-try-title">Try it without connecting a real repo.</h2>
+          <p className={styles.eyebrow}>Full local demo</p>
+          <h2 id="pitwall-try-title">Try the full dashboard on your computer.</h2>
           <p>Clone Pitwall, then run this from its folder with Node.js 20.11 or newer. The demo changes only its sample state.</p>
           <pre className={styles.command}><code>node server/server.mjs --demo</code></pre>
           <p>Open <code>http://127.0.0.1:47810</code>. No GitHub sign-in is needed for the demo.</p>
@@ -177,7 +180,7 @@ export default function PitwallPage() {
         <aside className={styles.versions} aria-labelledby="pitwall-versions">
           <p className={styles.eyebrow}>Release vs. source</p>
           <h2 id="pitwall-versions">A look at what’s next.</h2>
-          <p>The examples above were captured from the <a href="https://github.com/suv0/pitwall/releases/tag/v2.6.1">v2.6.1 download’s demo</a>. The newer <a href="https://github.com/suv0/pitwall/blob/9c54aac025583eb7fbcf53f9d9ae055219f4fd31/CHANGELOG.md">v2.12.0 source</a> also shows estimated usage by job when the adapter supplies it, and lets you drag queued work into order. Those aren’t v2.6.1 installer features.</p>
+          <p>The screenshots above were captured from the <a href="https://github.com/suv0/pitwall/releases/tag/v2.6.1">v2.6.1 download’s demo</a>. The newer <a href="https://github.com/suv0/pitwall/blob/9c54aac025583eb7fbcf53f9d9ae055219f4fd31/CHANGELOG.md">v2.12.0 source</a> also shows estimated usage by job when the adapter supplies it, and lets you drag queued work into order. Those aren’t v2.6.1 installer features.</p>
         </aside>
 
         <footer className={styles.footer}>
