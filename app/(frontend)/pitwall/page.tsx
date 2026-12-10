@@ -16,14 +16,38 @@ export const metadata: Metadata = {
   description,
   robots: isNonProductionDeploy() ? { index: false, follow: false } : { index: true, follow: true },
   alternates: isNonProductionDeploy() ? undefined : { canonical },
-  openGraph: { title, description, url: canonical, type: "website", siteName: "suvo.me", images: [{ url: poster, alt: posterAlt, width: 960, height: 600 }] },
+  openGraph: { title, description, url: canonical, type: "website", siteName: "suvo.me", images: [{ url: poster, alt: posterAlt, width: 1080, height: 720 }] },
   twitter: { card: "summary_large_image", title, description, images: [poster] },
 };
 
-const features = [
-  { number: "01", title: "Start with what needs you", detail: "See what’s fixing itself, what’s waiting on someone, and what needs a decision from you." },
-  { number: "02", title: "Change what runs next", detail: "Reorder reviews and builds, or pause and resume a job without hunting for the right terminal." },
-  { number: "03", title: "See the limits before you hit them", detail: "Check Claude, Codex and OpenRouter usage when your setup provides it. See when the dashboard last refreshed instead of trusting a stale all-clear." },
+const workflows = [
+  {
+    number: "01",
+    label: "Failed build",
+    title: "Unstick a build without chasing three logs.",
+    detail: "A build retries three times and still fails. It lands in Needs you with Build again now and Open issue. Work that is retrying by itself or waiting on a teammate stays tucked away.",
+    next: "When your adapter supports it, hand the failure to a configured agent with the surrounding context, or copy that context yourself.",
+    image: "/pitwall/demo-poster.webp",
+    imageAlt: "Pitwall Overview with a failed build, a Build again now button and a review failure offering agent hand-offs",
+  },
+  {
+    number: "02",
+    label: "Pull request queue",
+    title: "Get the PR you care about into the next slot.",
+    detail: "A review you need is waiting behind routine work. Click Do next on the eligible PR to give it priority when a review slot opens, even if it was waiting to retry.",
+    next: "The starter reviewer can check just the changes since the last reviewed commit. You can also stop a review from its own row.",
+    image: "/pitwall/workflow-reviews.webp",
+    imageAlt: "Pitwall Reviews showing Running and waiting, a Do next button and the Up next review queue",
+  },
+  {
+    number: "03",
+    label: "Usage limits",
+    title: "See which account is about to run out.",
+    detail: "On Accounts and limits, check five-hour and weekly usage, reset times, and caps for the accounts your adapter reports, including Claude, Codex and OpenRouter.",
+    next: "See which accounts are available, preferred, avoided or paused for work. Usage readings depend on your setup; they are not a savings guarantee.",
+    image: "/pitwall/workflow-accounts.webp",
+    imageAlt: "Pitwall Accounts and limits showing sample Claude usage bars, reset times, and Codex and OpenRouter caps",
+  },
 ];
 
 export default function PitwallPage() {
@@ -42,7 +66,7 @@ export default function PitwallPage() {
           </div>
           <p className={styles.eyebrow}><span className={styles.signal} aria-hidden="true" /> Open source / MIT</p>
           <h1 id="pitwall-heading">Know when your agents need you.</h1>
-          <p className={styles.lede}>One control panel for background PR reviews and builds. See what’s running, what’s blocked, and where to step in.</p>
+          <p className={styles.lede}>Retry a failed build, move a PR to the front of your review queue, and see which agent account is close to its limit. One control panel for the coding work you run in the background.</p>
           <div className={styles.actions}>
             <a href="#try-pitwall" className={styles.primary}>Try the local demo ↓</a>
             <a href={pitwall.demoVideo} className={styles.secondary}>Watch the walkthrough ↗</a>
@@ -50,28 +74,56 @@ export default function PitwallPage() {
         </header>
 
         <figure className={styles.figure}>
-          <div className={styles.frameBar}><span><span className={styles.signal} aria-hidden="true" /> Pitwall / Overview</span><span>Demo data</span></div>
-          <Image src={poster} width={960} height={600} alt={posterAlt} sizes="(max-width: 950px) 100vw, 920px" className={styles.poster} />
-          <figcaption>Recorded in Pitwall’s demo mode. The jobs and accounts shown are sample data.</figcaption>
+          <div className={styles.frameBar}><span><span className={styles.signal} aria-hidden="true" /> Pitwall / Overview</span><span>v2.6.1 · Demo data</span></div>
+          <Image src={poster} width={1080} height={720} alt={posterAlt} sizes="(max-width: 950px) 100vw, 920px" className={styles.poster} />
+          <figcaption>Captured from the v2.6.1 demo running locally. The jobs and accounts shown are sample data.</figcaption>
         </figure>
 
         <section className={styles.section} aria-labelledby="pitwall-features">
-          <p className={styles.eyebrow}>What it does</p>
-          <h2 id="pitwall-features">Less checking. Clearer next steps.</h2>
-          <div className={styles.featureGrid}>
-            {features.map((feature) => (
-              <article key={feature.number} className={styles.feature}>
-                <p className={styles.index}>{feature.number}</p>
-                <h3>{feature.title}</h3>
-                <p>{feature.detail}</p>
+          <p className={styles.eyebrow}>Three jobs Pitwall helps with</p>
+          <h2 id="pitwall-features">When the work needs you.</h2>
+          <div className={styles.workflows}>
+            {workflows.map((workflow) => (
+              <article key={workflow.number} className={styles.workflow}>
+                <div className={styles.workflowText}>
+                  <p className={styles.index}>{workflow.number} / {workflow.label}</p>
+                  <h3>{workflow.title}</h3>
+                  <p>{workflow.detail}</p>
+                  <p>{workflow.next}</p>
+                </div>
+                <Image
+                  src={workflow.image}
+                  width={workflow.number === "01" ? 1080 : 1008}
+                  height={workflow.number === "01" ? 720 : 672}
+                  sizes="(max-width: 720px) 100vw, 54vw"
+                  loading="lazy"
+                  alt={workflow.imageAlt}
+                  className={styles.workflowImage}
+                />
               </article>
             ))}
           </div>
         </section>
 
+        <section className={styles.section + " " + styles.builder} aria-labelledby="pitwall-builder">
+          <div>
+            <p className={styles.eyebrow}>From issue to pull request</p>
+            <h2 id="pitwall-builder">See what’s being built, and why the rest is waiting.</h2>
+            <p>The Builder shows what it’s working on, what’s in the queue, and why a PR is waiting for a review or a check. Issue sync can propose changes as your docs move. You decide whether to apply the proposals.</p>
+            <p>Try the sample data with no sign-in, run a dry run against your repo before turning on the starter workflow, or connect your own automation through the adapter.</p>
+          </div>
+          <Image src="/pitwall/workflow-builder.webp" width={1008} height={672} sizes="(max-width: 720px) 100vw, 54vw" loading="lazy" alt="Pitwall Builder showing Issue sync, the active job, and the Build queue" className={styles.workflowImage} />
+        </section>
+
+        <aside className={styles.versions} aria-labelledby="pitwall-versions">
+          <p className={styles.eyebrow}>Release vs. source</p>
+          <h2 id="pitwall-versions">A look at what’s next.</h2>
+          <p>The examples above were captured from the <a href="https://github.com/suv0/pitwall/releases/tag/v2.6.1">v2.6.1 download’s demo</a>. The newer <a href="https://github.com/suv0/pitwall/blob/9c54aac025583eb7fbcf53f9d9ae055219f4fd31/CHANGELOG.md">v2.12.0 source</a> also shows estimated usage by job when the adapter supplies it, and lets you drag queued work into order. Those aren’t v2.6.1 installer features.</p>
+        </aside>
+
         <section id="try-pitwall" className={styles.try} aria-labelledby="pitwall-try-title">
           <p className={styles.eyebrow}>Try it yourself</p>
-          <h2 id="pitwall-try-title">Set it up without touching a real repo.</h2>
+          <h2 id="pitwall-try-title">Try it without connecting a real repo.</h2>
           <p>Clone Pitwall, then run this from its folder with Node.js 20.11 or newer. The demo changes only its sample state.</p>
           <pre className={styles.command}><code>node server/server.mjs --demo</code></pre>
           <p>Open <code>http://127.0.0.1:47810</code>. No GitHub sign-in is needed for the demo.</p>
@@ -79,7 +131,7 @@ export default function PitwallPage() {
             <a href={pitwall.quickStart} className={styles.primary}>Open the quick start ↗</a>
             <a href={pitwall.releases} className={styles.secondary}>Desktop downloads ↗</a>
           </div>
-          <p className={styles.finePrint}>Desktop downloads are available for Windows, macOS and Linux. Check the release notes for installation requirements. The starter workflow for a real repo also needs Git, GitHub CLI and Claude Code. <a href={pitwall.setup}>See real-repo setup.</a></p>
+          <p className={styles.finePrint}>Desktop downloads are available for Windows, macOS and Linux. Check the release’s installation notes; current Windows and macOS installers are unsigned. The starter workflow for a real repo also needs Git, GitHub CLI and Claude Code. <a href={pitwall.setup}>See real-repo setup.</a></p>
         </section>
 
         <footer className={styles.footer}>
