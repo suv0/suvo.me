@@ -11,6 +11,7 @@ import { JournalSectionEyebrow, JournalSymbol } from "@/components/journal/journ
 import { foundedKindLabel, foundedOneLine, foundedTags } from "@/lib/founded-preview";
 import { getProjectLinkIcon } from "@/lib/journal-icons";
 import { journalLinkIconMotion, journalLinkMotion, journalTitleMotion } from "@/lib/journal-motion";
+import { foundedDetailPath } from "@/lib/pitwall";
 import type { FoundedItem } from "@/lib/portfolio-data";
 
 function FoundedDiagramPanel({ item }: { item: FoundedItem }) {
@@ -74,6 +75,7 @@ function FoundedTags({ item, className = "" }: { item: FoundedItem; className?: 
 export function FoundedCard({ item, index, total }: { item: FoundedItem; index: number; total: number }) {
   const indexLabel = String(index + 1).padStart(2, "0");
   const liveMeta = foundedLiveMeta(item);
+  const detailPath = foundedDetailPath(item.id);
 
   return (
     <JournalReveal
@@ -103,6 +105,14 @@ export function FoundedCard({ item, index, total }: { item: FoundedItem; index: 
           ) : (
             <div className="mb-5" />
           )}
+          {detailPath ? (
+            <Link
+              href={detailPath}
+              className={journalLinkMotion + " mb-3 inline-flex min-h-11 items-center gap-2 font-mono-label text-mono-label text-chaldal-green"}
+            >
+              Explore Pitwall <span aria-hidden="true">→</span>
+            </Link>
+          ) : null}
           {item.github ? (
             <a
               className={`${journalLinkMotion} mt-auto inline-flex items-center gap-2 font-mono-label text-mono-label text-white`}
@@ -149,7 +159,7 @@ export function JournalFoundedPreview({ items, total }: { items: FoundedItem[]; 
         {items.map((item, index) => (
           <li key={item.id}>
             <Link
-              href={`/projects#${item.id}`}
+              href={foundedDetailPath(item.id) ?? `/projects#${item.id}`}
               className="group flex h-full flex-col border border-border-muted bg-surface-charcoal p-5 transition-colors duration-200 hover:border-chaldal-green/60 md:p-6"
             >
               <span className="mb-3 inline-flex items-center gap-2 font-mono-label text-mono-label text-text-dim">
