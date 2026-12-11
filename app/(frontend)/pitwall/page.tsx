@@ -143,9 +143,13 @@ export default function PitwallPage() {
         <section id="try-pitwall" className={styles.try} aria-labelledby="pitwall-try-title">
           <p className={styles.eyebrow}>Full local demo</p>
           <h2 id="pitwall-try-title">Try the full dashboard on your computer.</h2>
-          <p>Clone Pitwall, then run this from its folder with Node.js 20.11 or newer. The demo changes only its sample state.</p>
-          <pre className={styles.command}><code>node server/server.mjs --demo</code></pre>
-          <p>Open <code>http://127.0.0.1:47810</code>. No GitHub sign-in is needed for the demo.</p>
+          <p>With Git and Node.js 20.11 or newer, run these commands in a terminal to try the same v2.6.1 demo shown above.</p>
+          <pre className={styles.command}><code>{[
+            "git clone --depth 1 --branch v2.6.1 https://github.com/suv0/pitwall.git",
+            "cd pitwall",
+            "node server/server.mjs --demo",
+          ].join("\n")}</code></pre>
+          <p>Open the address printed in your terminal, usually <code>http://127.0.0.1:47810</code>. No desktop installer, npm install, or GitHub sign-in is needed. The demo only changes sample data.</p>
           <div className={styles.actions}>
             <a href={pitwall.quickStart} className={styles.primary}>Open the quick start ↗</a>
             <a href={pitwall.releases} className={styles.secondary}>Desktop downloads ↗</a>
