@@ -143,7 +143,7 @@ export default function PitwallPage() {
         <section id="try-pitwall" className={styles.try} aria-labelledby="pitwall-try-title">
           <p className={styles.eyebrow}>Full local demo</p>
           <h2 id="pitwall-try-title">Try the full dashboard on your computer.</h2>
-          <p>With Git and Node.js 20.11 or newer, run these commands in a terminal to try the same v2.6.1 demo shown above.</p>
+          <p>You’ll need Git and Node.js. If you’re installing Node.js, use <a href="https://nodejs.org/en/download/archive/v24">Node.js 24 LTS</a>. Run these commands in a terminal to try the v2.6.1 demo.</p>
           <pre className={styles.command}><code>{[
             "git clone --depth 1 --branch v2.6.1 https://github.com/suv0/pitwall.git",
             "cd pitwall",
