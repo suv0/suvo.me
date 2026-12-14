@@ -10,6 +10,8 @@ const title = "Pitwall by Shuvo | Control panel for coding agents";
 const description = "See what’s running, what’s blocked, and where to step in. Pitwall is an open-source control panel for background PR reviews and builds.";
 const canonical = "https://suvo.me" + pitwall.path;
 const poster = "/pitwall/demo-poster.webp";
+const demoTag = "v2.23.0";
+const demoGuide = pitwall.repo + "/blob/" + demoTag + "/README.md#quick-start-demo-one-command";
 const posterAlt = "Pitwall’s Overview screen showing sample needs-you cards, background jobs, and account limits";
 
 export const metadata: Metadata = {
@@ -89,12 +91,12 @@ export default function PitwallPage() {
             <article className={styles.setupCard}>
               <p className={styles.index}>On install</p>
               <h3>The tray app and dashboard</h3>
-              <p>Install the desktop app and run the local panel with Node.js 20.11 or newer. It won’t sign you in to GitHub or start working on your repos. The separate demo uses sample data.</p>
+              <p>Install the desktop app with Node.js 20.11 or newer. Choose Monitor only to see PRs and checks with your GitHub login, without starting an AI agent. The sample demo needs no login.</p>
             </article>
             <article className={styles.setupCard}>
               <p className={styles.index}>Turn on the builder</p>
               <h3>From an eligible issue to a PR</h3>
-              <p>Connect your repo, GitHub CLI and Claude Code. Choose the assignee and label, see what would run in a dry run, then turn on scheduled checks. The builder skips blocked issues and issues that already have an open PR.</p>
+              <p>Connect your repo with the GitHub CLI and set up Claude Code or Codex. Choose the assignee and label, preview what would run, then turn on scheduled builds. The builder skips blocked issues and issues with an open PR.</p>
             </article>
             <article className={styles.setupCard}>
               <p className={styles.index}>Add the reviewer</p>
@@ -143,18 +145,18 @@ export default function PitwallPage() {
         <section id="try-pitwall" className={styles.try} aria-labelledby="pitwall-try-title">
           <p className={styles.eyebrow}>Full local demo</p>
           <h2 id="pitwall-try-title">Try the full dashboard on your computer.</h2>
-          <p>You’ll need Git and Node.js. If you’re installing Node.js, use <a href="https://nodejs.org/en/download/archive/v24">Node.js 24 LTS</a>. Run these commands in a terminal to try the v2.6.1 demo.</p>
+          <p>You’ll need Git and Node.js. If you’re installing Node.js, use <a href="https://nodejs.org/en/download/archive/v24">Node.js 24 LTS</a>. Run these commands in a terminal to try the {demoTag} demo.</p>
           <pre className={styles.command}><code>{[
-            "git clone --depth 1 --branch v2.6.1 https://github.com/suv0/pitwall.git",
+            `git clone --depth 1 --branch ${demoTag} ${pitwall.repo}.git`,
             "cd pitwall",
             "node server/server.mjs --demo",
           ].join("\n")}</code></pre>
           <p>Open the address printed in your terminal, usually <code>http://127.0.0.1:47810</code>. No desktop installer, npm install, or GitHub sign-in is needed. The demo only changes sample data.</p>
           <div className={styles.actions}>
-            <a href={pitwall.quickStart} className={styles.primary}>Open the quick start ↗</a>
+            <a href={demoGuide} className={styles.primary}>Open the quick start ↗</a>
             <a href={pitwall.releases} className={styles.secondary}>Desktop downloads ↗</a>
           </div>
-          <p className={styles.finePrint}>Desktop downloads are available for Windows, macOS and Linux. Check the release’s installation notes; current Windows and macOS installers are unsigned. The starter workflow for a real repo also needs Git, GitHub CLI and Claude Code. <a href={pitwall.setup}>See real-repo setup.</a></p>
+          <p className={styles.finePrint}>Desktop downloads are available for Windows, macOS and Linux. The installers are unsigned. Check the release notes for first-run steps. To run builds on a real repo, you’ll also need Git, the GitHub CLI, and a configured coding agent. <a href={pitwall.setup}>See real-repo setup.</a></p>
         </section>
 
         <section className={styles.section} aria-labelledby="pitwall-details">
@@ -182,9 +184,9 @@ export default function PitwallPage() {
         </section>
 
         <aside className={styles.versions} aria-labelledby="pitwall-versions">
-          <p className={styles.eyebrow}>Release vs. source</p>
-          <h2 id="pitwall-versions">A look at what’s next.</h2>
-          <p>The screenshots above were captured from the <a href="https://github.com/suv0/pitwall/releases/tag/v2.6.1">v2.6.1 download’s demo</a>. The newer <a href="https://github.com/suv0/pitwall/blob/9c54aac025583eb7fbcf53f9d9ae055219f4fd31/CHANGELOG.md">v2.12.0 source</a> also shows estimated usage by job when the adapter supplies it, and lets you drag queued work into order. Those aren’t v2.6.1 installer features.</p>
+          <p className={styles.eyebrow}>Demo and downloads</p>
+          <h2 id="pitwall-versions">What you see and what you can install.</h2>
+          <p>The screenshots show the v2.6.1 dashboard with sample data. The terminal demo above runs {demoTag}. For current installers and what they include, check the <a href={pitwall.releases}>latest GitHub release</a>.</p>
         </aside>
 
         <footer className={styles.footer}>
