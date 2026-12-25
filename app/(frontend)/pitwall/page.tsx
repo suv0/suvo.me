@@ -96,7 +96,7 @@ export default function PitwallPage() {
         <figure className={styles.figure}>
           <div className={styles.frameBar}><span><span className={styles.signal} aria-hidden="true" /> Pitwall / Overview</span><span>Demo data</span></div>
           <Image src={poster} width={1280} height={800} alt={posterAlt} sizes="(max-width: 950px) 100vw, 920px" className={styles.poster} />
-          <figcaption>The dashboard on the main branch on 25 December 2026. The jobs and accounts shown are sample data; the newest installer is older than main.</figcaption>
+          <figcaption>The dashboard in version 2.33.0, 25 December 2026. The jobs and accounts shown are sample data.</figcaption>
         </figure>
 
         <ReviewQueueDemo />
@@ -217,7 +217,7 @@ export default function PitwallPage() {
         <aside className={styles.versions} aria-labelledby="pitwall-versions">
           <p className={styles.eyebrow}>Demo and downloads</p>
           <h2 id="pitwall-versions">What you see and what you can install.</h2>
-          <p>The screenshots show the dashboard on the main branch on 25 December 2026 with sample data. The newest installer on the <a href={pitwall.releases}>Releases page</a> is older than main: features such as tabs, Selective mode and answering a question by picking an option (both in the demo; the starters don’t run Selective yet, and their decision questions are off by default) and plain-step logs are in a clone today and reach the installers with the next release.</p>
+          <p>The screenshots show the dashboard in version 2.33.0 with sample data, and the installers on the <a href={pitwall.releases}>Releases page</a> carry the same version. Selective mode and answering a question by picking an option show in the demo; the starters don’t run Selective yet, and their decision questions are off by default. From 2.33.0 on, an installed app has Check for app updates in its tray menu.</p>
         </aside>
 
         <footer className={styles.footer}>
