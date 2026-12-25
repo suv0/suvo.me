@@ -96,7 +96,7 @@ export default function PitwallPage() {
         <figure className={styles.figure}>
           <div className={styles.frameBar}><span><span className={styles.signal} aria-hidden="true" /> Pitwall / Overview</span><span>Demo data</span></div>
           <Image src={poster} width={1280} height={800} alt={posterAlt} sizes="(max-width: 950px) 100vw, 920px" className={styles.poster} />
-          <figcaption>The dashboard on the main branch on 25 December 2026. The jobs and accounts shown are sample data.</figcaption>
+          <figcaption>The dashboard on the main branch on 25 December 2026. The jobs and accounts shown are sample data; the newest installer is older than main.</figcaption>
         </figure>
 
         <ReviewQueueDemo />
@@ -118,7 +118,7 @@ export default function PitwallPage() {
             <article className={styles.setupCard}>
               <p className={styles.index}>Add the reviewer</p>
               <h3>Review eligible PRs automatically</h3>
-              <p>Configure and schedule the reviewer separately. It reviews open PRs in your chosen repos by authors you trust, not just PRs assigned to you. It is a dry run until you turn on posting.</p>
+              <p>Configure and schedule the reviewer separately. It reviews open PRs in your chosen repos by authors you trust. It is a dry run until you turn on posting.</p>
             </article>
           </div>
         </section>
@@ -196,11 +196,11 @@ export default function PitwallPage() {
           <div className={styles.detailGrid}>
             <details className={styles.detail}>
               <summary>Find the next action</summary>
-              <p>See what needs you, what’s fixing itself and what’s waiting on someone, and answer a decision by picking one of its options. Logs show as plain steps: what the job is doing now, what went wrong and what happens next. If the dashboard stops being live, it dims and shows when it last updated.</p>
+              <p>See what needs you, what’s fixing itself and what’s waiting on someone, and answer a question by picking one of its options, where it offers them. Logs show as plain steps: what the job is doing now, what went wrong and what happens next. If the dashboard stops being live, it dims and shows when it last updated.</p>
             </details>
             <details className={styles.detail}>
               <summary>Stay in control of jobs</summary>
-              <p>Pause, resume or stop work from the panel, and put a review or a build first. Reviews and Builder run on Auto by default; in Selective mode they work only on the PRs or issues you pick.</p>
+              <p>Pause, resume or stop work from the panel, and put a review or a build first. Reviews and Builder run on Auto by default. Selective mode, where they work only on the PRs or issues you pick, needs a setup that supports it: the demo shows it, the starters don’t yet.</p>
             </details>
             <details className={styles.detail}>
               <summary>Use it at your desk or on your phone</summary>
@@ -217,7 +217,7 @@ export default function PitwallPage() {
         <aside className={styles.versions} aria-labelledby="pitwall-versions">
           <p className={styles.eyebrow}>Demo and downloads</p>
           <h2 id="pitwall-versions">What you see and what you can install.</h2>
-          <p>The screenshots show the dashboard on the main branch on 25 December 2026 with sample data. The newest installer on the <a href={pitwall.releases}>Releases page</a> is older than main: features such as tabs, Selective mode and plain-step logs are in a clone today and reach the installers with the next release.</p>
+          <p>The screenshots show the dashboard on the main branch on 25 December 2026 with sample data. The newest installer on the <a href={pitwall.releases}>Releases page</a> is older than main: features such as tabs, Selective mode (in the demo, not in the starters yet) and plain-step logs are in a clone today and reach the installers with the next release.</p>
         </aside>
 
         <footer className={styles.footer}>

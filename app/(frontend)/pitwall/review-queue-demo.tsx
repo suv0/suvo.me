@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import styles from "./pitwall.module.css";
 
 const routine = { number: 41, title: "Update the help page", status: "Queued" };
-const priority = { number: 42, title: "Fix the receipt layout", status: "Waiting to retry" };
+const priority = { number: 42, title: "Fix the receipt layout", status: "Waiting" };
 
 export function ReviewQueueDemo() {
   const [promoted, setPromoted] = useState(false);
@@ -17,7 +17,7 @@ export function ReviewQueueDemo() {
         <p className={styles.eyebrow}>No-install demo</p>
         <h2 id="pitwall-demo-title">Try the review queue.</h2>
         <p>
-          A review is already running. The receipt fix is waiting to retry, but you need it first.
+          A review is already running. The receipt fix is waiting, but you need it first.
           Pick <strong>Do next</strong> to move it ahead of the routine review.
         </p>
         <p className={styles.demoNote}>This is a simulation. No sign-in, install, or real repo.</p>
