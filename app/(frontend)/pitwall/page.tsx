@@ -26,7 +26,7 @@ const workflows = [
     number: "01",
     label: "Failed build",
     title: "Unstick a build without chasing three logs.",
-    detail: "A build has failed three times and stopped retrying. It lands in Needs you with Build again now and Open issue. Work that is fixing itself or waiting on someone stays tucked away.",
+    detail: "A build has failed three times and stopped retrying. It lands in Needs you with Open issue, and Build again now where your setup offers it. Work that is fixing itself or waiting on someone stays tucked away.",
     next: "If your setup offers it, hand the card to an agent with its context, or copy the context yourself.",
     image: "/pitwall/demo-poster.webp",
     imageAlt: "Pitwall Overview with needs-you cards, including an issue that failed 3 builds, with a Build again now button and a note that it was handed to Claude",
@@ -48,8 +48,8 @@ const workflows = [
     number: "03",
     label: "Usage limits",
     title: "See which account is about to run out.",
-    detail: "On the Accounts page, see each account’s five-hour and weekly use, reset times and your own caps, for the accounts your setup reports, such as Claude and Codex accounts.",
-    next: "Set each account to Auto, Prefer, Avoid or Off. Usage readings depend on your setup; they are not a savings guarantee.",
+    detail: "On the Accounts page, see each account’s five-hour and weekly use, reset times and any caps, for the accounts your setup reports, such as Claude and Codex accounts.",
+    next: "With the starters you choose who does each kind of work in Settings; a controller of your own can also offer Auto, Prefer, Avoid or Off per account. Usage readings depend on your setup; they are not a savings guarantee.",
     image: "/pitwall/workflow-accounts.webp",
     imageAlt: "Pitwall Accounts showing sample usage bars and reset times for two Claude accounts, a Codex account with a 60% cap and a team seat",
     width: 1920,
@@ -63,7 +63,7 @@ const features = [
   { title: "GitHub issues to pull requests", detail: "The starter builder builds your assigned, labelled issues on branches, reviews its own diff, opens the PR, then answers review comments and failing checks. Off until you press Enable after a preview." },
   { title: "AI code review for pull requests", detail: "The starter reviewer sorts each PR into a lane, picks a model and reviews only what changed since its last review. A dry run until you turn on posting." },
   { title: "Claude Code and Codex together", detail: "Each kind of work uses Auto or a provider and model you fixed, and Auto weighs tools, model tier, room left and pace. The router is off by default in the starter builder." },
-  { title: "Usage limits in one place", detail: "Each account’s 5-hour and weekly use, reset times and your own caps, for the accounts your setup reports." },
+  { title: "Usage limits in one place", detail: "Each account’s 5-hour and weekly use, reset times and any caps, for the accounts your setup reports." },
   { title: "Set up with two questions", detail: "Which repository, and watch only or build my issues, with a preview before anything builds, posts or spends." },
   { title: "Local and locked down", detail: "The server listens on 127.0.0.1 only, and accepts only listed commands with checked arguments." },
   { title: "From your phone", detail: "The same panel over Tailscale, for your own devices only. Off by default." },
@@ -108,12 +108,12 @@ export default function PitwallPage() {
             <article className={styles.setupCard}>
               <p className={styles.index}>On install</p>
               <h3>The tray app and dashboard</h3>
-              <p>Install the desktop app with Node.js 20.11 or newer. Choose Watch only to see your repository’s pull requests and issues with your GitHub CLI sign-in; it changes nothing and needs no AI agent. The sample demo needs no sign-in.</p>
+              <p>Install the desktop app with Node.js 20.11 or newer. Choose Watch only to see your repository’s pull requests and CI runs with your GitHub CLI sign-in; it changes nothing and needs no AI agent. The sample demo needs no sign-in.</p>
             </article>
             <article className={styles.setupCard}>
               <p className={styles.index}>Turn on the builder</p>
               <h3>From an eligible issue to a PR</h3>
-              <p>Connect your repo with the GitHub CLI and sign in to Claude Code or Codex. It takes issues assigned to you that carry your label. A preview shows what would be built, and nothing builds until you press Enable builder.</p>
+              <p>Connect your repo with the GitHub CLI and sign in to Claude Code or Codex. It takes issues assigned to you that carry your label and were opened by you or people you trust. A preview shows what would be built, and nothing builds until you press Enable builder.</p>
             </article>
             <article className={styles.setupCard}>
               <p className={styles.index}>Add the reviewer</p>
@@ -208,7 +208,7 @@ export default function PitwallPage() {
             </details>
             <details className={styles.detail}>
               <summary>Keep your own accounts and rules</summary>
-              <p>See supported account limits, set caps and choose which accounts to use. Pitwall is free and open source; your model accounts may have their own costs. Use the starter workflows or connect your own automation.</p>
+              <p>See supported account limits and choose who does each kind of work. Pitwall is free and open source; your model accounts may have their own costs. Use the starter workflows or connect your own automation.</p>
             </details>
           </div>
           <p className={styles.docsLink}><a href={pitwall.repo + "#how-it-works"}>Read how it works ↗</a></p>
@@ -217,7 +217,7 @@ export default function PitwallPage() {
         <aside className={styles.versions} aria-labelledby="pitwall-versions">
           <p className={styles.eyebrow}>Demo and downloads</p>
           <h2 id="pitwall-versions">What you see and what you can install.</h2>
-          <p>The screenshots show the dashboard on the main branch on 25 December 2026 with sample data. The newest installer on the <a href={pitwall.releases}>Releases page</a> is older than main: features such as tabs, Selective mode (in the demo, not in the starters yet) and plain-step logs are in a clone today and reach the installers with the next release.</p>
+          <p>The screenshots show the dashboard on the main branch on 25 December 2026 with sample data. The newest installer on the <a href={pitwall.releases}>Releases page</a> is older than main: features such as tabs, Selective mode and answering a question by picking an option (both in the demo; the starters don’t run Selective yet, and their decision questions are off by default) and plain-step logs are in a clone today and reach the installers with the next release.</p>
         </aside>
 
         <footer className={styles.footer}>

@@ -250,7 +250,7 @@ export const foundedCore = [
     "tagline": "The pit wall for my AI coding agents.",
     "status": "Public · MIT · Windows, macOS, Linux",
     "description": "A local control panel and tray app for background AI coding agents. It shows what needs me first, what is running, where each pull request stands and how close each AI account is to its limit. It ships with a starter builder that turns GitHub issues into pull requests and a starter reviewer, both on Claude Code or Codex.",
-    "impact": "Every card says who is on it: fixing itself, waiting on someone, or needing me, with a button for the next step, and a decision is answered by picking an option. Pause, resume or stop each part from my desk or my phone over Tailscale. Reviews and builds can run on Auto or only on what I pick. The panel runs only checked commands against one controller, and a demo mode runs the whole thing on made-up data.",
+    "impact": "Every card says who is on it: fixing itself, waiting on someone, or needing me, with a button for the next step. Pause, resume or stop each part from my desk or my phone over Tailscale. The panel runs only checked commands against one controller, and a demo mode runs the whole thing on made-up data.",
     "links": {
       "github": "https://github.com/suv0/pitwall"
     }
