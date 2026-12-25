@@ -166,7 +166,7 @@ export const foundedEnrichment: Record<string, FoundedEnrichment> = {
       src: "/founded/pitwall-demo.webp",
       width: 960,
       height: 600,
-      alt: "Pitwall in demo mode: needs-you cards, pressing Build again now, the builder at work, lowering a weekly cap on Accounts, and older Activity loading",
+      alt: "Pitwall in demo mode: needs-you cards, Pause all and Undo, a question answered by picking an option, Reviews in Selective mode with a pick, a job log as plain steps, the Builder tabs, Accounts and Settings",
     },
     linkLabel: "View on GitHub →",
   },
