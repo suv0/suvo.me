@@ -248,9 +248,9 @@ export const foundedCore = [
     "name": "Pitwall",
     "role": "Founder",
     "tagline": "The pit wall for my AI coding agents.",
-    "status": "Public · MIT · Windows",
-    "description": "The tray app and dashboard I use to run my AI coding agents at work: a PR review watcher, an issue builder and a supervisor that heals both. It shows what needs me, what's running and how close each Claude, Codex and OpenRouter account is to its limit, with two weeks of history.",
-    "impact": "Every card says who is on it: fixing itself, waiting on someone, or needing me, with a safe button for the next step. Pause, resume or stop each part from my desk or my phone over Tailscale. The panel decides nothing: it runs only whitelisted commands against one brain, and a demo mode runs the whole thing on made-up data.",
+    "status": "Public · MIT · Windows, macOS, Linux",
+    "description": "A local control panel and tray app for background AI coding agents. It shows what needs me first, what is running, where each pull request stands and how close each AI account is to its limit. It ships with a starter builder that turns GitHub issues into pull requests and a starter reviewer, both on Claude Code or Codex.",
+    "impact": "Every card says who is on it: fixing itself, waiting on someone, or needing me, with a button for the next step, and a decision is answered by picking an option. Pause, resume or stop each part from my desk or my phone over Tailscale. Reviews and builds can run on Auto or only on what I pick. The panel runs only checked commands against one controller, and a demo mode runs the whole thing on made-up data.",
     "links": {
       "github": "https://github.com/suv0/pitwall"
     }

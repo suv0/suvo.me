@@ -119,6 +119,7 @@
 .setupGrid, .detailGrid { display: grid; gap: .8rem; margin-top: 1.25rem; }
 .setupGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .detailGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.featureGrid { align-items: stretch; }
 .setupCard, .detail { border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
 .setupCard { padding: clamp(1rem, 2vw, 1.4rem); }
 .setupCard .index { color: var(--amber); text-transform: uppercase; }

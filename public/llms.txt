@@ -26,6 +26,7 @@ Lead Full Stack Software Engineer at AllChrono (https://allchrono.com), a luxury
 ## Independent products founded
 
 - Precious — self-hosted LLM router. https://github.com/suv0/precious and https://suvo.me/#precious
+- Pitwall — local control panel and tray app for background AI coding agents (Claude Code, Codex). https://github.com/suv0/pitwall and https://suvo.me/pitwall
 - PRism — local multi-agent PR review. https://github.com/suv0/prsm and https://suvo.me/#prsm
 
 ## Education
