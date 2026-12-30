@@ -217,7 +217,7 @@ export default function PitwallPage() {
         <aside className={styles.versions} aria-labelledby="pitwall-versions">
           <p className={styles.eyebrow}>Demo and downloads</p>
           <h2 id="pitwall-versions">What you see and what you can install.</h2>
-          <p>The screenshots show the dashboard in version 2.33.0 with sample data, and the installers on the <a href={pitwall.releases}>Releases page</a> carry the same version. Selective mode and answering a question by picking an option show in the demo; the starters don’t run Selective yet, and their decision questions are off by default. From 2.33.0 on, an installed app has Check for app updates in its tray menu.</p>
+          <p>The screenshots show version 2.33.0 with sample data. For the latest installers, visit the <a href={pitwall.releases}>Releases page</a>. The app may include improvements not shown here. Selective mode and answering a question by picking an option show in the demo; the starters don’t run Selective yet, and their decision questions are off by default. From 2.33.0 on, an installed app has Check for app updates in its tray menu.</p>
         </aside>
 
         <footer className={styles.footer}>
